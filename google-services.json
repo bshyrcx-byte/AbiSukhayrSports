@@ -12,7 +12,20 @@
           "package_name": "com.aistudio.abisukhayrsports.krmxvp"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1007124070567-0nfh0i0j69n0st1qhia4biikjfdfqlq8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.abisukhayrsports.krmxvp",
+            "certificate_hash": "8a643b11ae7a4f554645133369d0ddf68cdda3f1"
+          }
+        },
+        {
+          "client_id": "1007124070567-99l5ujlr1pufv15913ku3ts8lchitjmi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCZt87CMpHjz5k9fi3zoRWrJ1kFbHARVcs"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1007124070567-99l5ujlr1pufv15913ku3ts8lchitjmi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
