@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - '*.zip'
+      - 'google-services.json'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -28,6 +29,12 @@ jobs:
             exit 1
           fi
           unzip -q "$ZIP_FILE" -d project
+
+      - name: Add Firebase configuration
+        run: |
+          test -f google-services.json
+          test -d project/app
+          cp google-services.json project/app/google-services.json
 
       - name: Restore stable debug keystore
         uses: actions/cache@v4
@@ -63,7 +70,6 @@ jobs:
               -validity 10000
           fi
 
-          echo "=== SHA-1 and SHA-256 ==="
           keytool -list -v \
             -keystore debug.keystore \
             -storepass android \
