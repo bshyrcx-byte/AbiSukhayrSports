@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '*.zip'
+      - 'AbiSukhayr-FIX.zip'
       - 'google-services.json'
       - '.github/workflows/build-apk.yml'
 
@@ -20,20 +20,31 @@ jobs:
       - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Extract Android project
+      - name: Extract fixed Android project
         run: |
-          mkdir -p project
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
-          if [ -z "$ZIP_FILE" ]; then
-            echo "Project ZIP file not found"
+          ZIP_FILE="./AbiSukhayr-FIX.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "AbiSukhayr-FIX.zip not found in repository root"
             exit 1
           fi
+
+          mkdir -p project
           unzip -q "$ZIP_FILE" -d project
+
+          if [ ! -f project/app/build.gradle.kts ]; then
+            echo "Invalid project ZIP: app/build.gradle.kts not found"
+            exit 1
+          fi
+
+          if [ ! -f project/settings.gradle.kts ]; then
+            echo "Invalid project ZIP: settings.gradle.kts not found"
+            exit 1
+          fi
 
       - name: Add Firebase configuration
         run: |
           test -f google-services.json
-          test -d project/app
           cp google-services.json project/app/google-services.json
 
       - name: Restore stable debug keystore
